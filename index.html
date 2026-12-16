@@ -1,28 +1,119 @@
 <!doctype html>
 <html lang="pt-BR">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101c32">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
-<link rel="icon" href="./icons/icon-192.png" type="image/png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="NickVolley">
-<title>NickVolley | Sorteador de times</title>
-<link rel="stylesheet" href="./css/style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f4f6fa">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+    <link rel="icon" href="./icons/icon-192.png" type="image/png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="SortVoley">
+    <title>SortVoley | Sorteador de times</title>
+    <script src="./js/theme.js?v=1.1.0"></script>
+    <link rel="stylesheet" href="./css/style.css?v=1.1.0">
 </head>
+
 <body>
-<header><div class="inner"><div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M16 3c-5 4-6 9-3 14m3-14c4 2 6 5 6 9m-9 5c5-1 10 1 15 5M13 17c-2 4-5 7-9 7m18-12c-1 6-4 10-9 12m9-12 7-2"/></svg><span class="wordmark">Nick<span>Volley</span></span></div><h1>Seus jogadores.<br>Seus times. Seu jogo.</h1><p>Cadastre os jogadores, defina a formação e sorteie.</p></div></header>
-<main>
-<section class="panel install-panel" id="installPanel" hidden><div class="heading"><h2>Instale no celular</h2></div><p class="sub" id="installHelp">Adicione o sorteador à sua tela inicial.</p><button class="secondary" id="installButton" type="button" hidden>Instalar aplicativo</button></section>
-<section class="panel" aria-labelledby="players-title"><div class="heading"><h2 id="players-title">1. Jogadores</h2><span class="count" id="playerCount">0 selecionados</span></div><form class="add" id="addForm"><input id="playerName" type="text" maxlength="80" placeholder="Nome do jogador" aria-label="Nome do jogador" autocomplete="off" required><button type="submit">Adicionar</button></form><p class="sub">Marque quem vai jogar hoje. Os nomes ficam salvos neste aparelho quando o navegador permite.</p><div class="toolbar" id="selectTools" hidden><button class="secondary" type="button" id="selectAll">Marcar todos</button><button class="secondary" type="button" id="selectNone">Desmarcar todos</button></div><div id="empty" class="empty">Nenhum jogador cadastrado.</div><ul id="players" class="players"></ul><p class="status" id="playerStatus" role="status"></p></section>
-<section class="panel" aria-labelledby="config-title"><div class="heading"><h2 id="config-title">2. Configuração</h2></div><div class="config"><label for="teamCount">Quantidade de times<input id="teamCount" type="number" inputmode="numeric" min="1" max="100" step="1" value="2"></label><label for="teamSize">Jogadores por time<input id="teamSize" type="number" inputmode="numeric" min="1" max="100" step="1" value="6"></label></div><div class="info" id="capacity" aria-live="polite"></div><button class="primary" id="draw" type="button">Sortear times</button><p class="sub">O sorteio é aleatório. Jogadores que sobrarem ficam na reserva.</p></section>
-<section class="panel" id="resultPanel" aria-labelledby="result-title" hidden><div class="heading"><h2 id="result-title">3. Resultado</h2><span class="count" id="resultCount"></span></div><div id="result" aria-live="polite"></div><div class="toolbar"><button type="button" class="secondary" id="redraw">Sortear novamente</button><button type="button" class="secondary" id="share">Compartilhar</button></div><p class="status" id="shareStatus" role="status"></p><textarea id="manualCopy" hidden readonly aria-label="Resultado para copiar" style="width:100%;min-height:120px;margin-top:8px"></textarea></section>
-<details class="panel about"><summary>Sobre o NickVolley</summary><p>Projeto independente de Nickson, desenvolvedor full stack. Criado para simplificar a organização de partidas de vôlei com tecnologia acessível, sem cadastro de conta ou servidor.</p><a href="https://github.com/NicksonnDev" target="_blank" rel="noopener noreferrer">GitHub do desenvolvedor</a><p class="sub">Versão 1.0.0 · © 2026 Nickson</p></details>
-<div class="foot">Desenvolvido por <a href="https://github.com/NicksonnDev" target="_blank" rel="noopener noreferrer">Nickson</a> · NickVolley 1.0.0<br>Sem conta. Sorteio no próprio aparelho. <span id="offlineStatus" role="status"></span></div>
-</main>
-<script src="./js/app.js" defer></script>
-<script src="./js/install.js" defer></script>
+    <header class="topbar">
+        <div class="inner">
+            <div class="brand"><img class="brand-icon" src="./icons/icon-192.png" alt="" width="40" height="40"><span
+                    class="wordmark">SortVoley</span></div><button id="themeToggle" class="theme-toggle" type="button"
+                aria-label="Ativar tema escuro" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path d="M20.9 13.1A9 9 0 0 1 10.9 3.1 9 9 0 1 0 20.9 13.1Z" />
+                </svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+                </svg></button>
+        </div>
+    </header>
+    <main>
+        <section class="hero">
+            <div class="eyebrow">ORGANIZADOR DE VÔLEI</div>
+            <h1>Hora de montar<br>os times.</h1>
+            <p>Escolha os jogadores, defina a formação e deixe o sorteio decidir.</p><svg class="hero-ball"
+                viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="52" />
+                <path
+                    d="M60 60C35 48 30 27 40 12M60 60C87 51 98 37 96 23M60 60C55 84 70 100 87 105M44 48C28 56 17 54 10 47M36 32C23 37 17 35 15 34M77 54C85 74 99 80 108 80M87 44C100 59 110 58 111 56M60 80C40 85 34 101 34 105M65 94C56 105 55 112 55 112" />
+            </svg>
+        </section>
+        <section class="panel install-panel" id="installPanel" hidden>
+            <div class="heading">
+                <h2>Instale no celular</h2>
+            </div>
+            <p class="sub" id="installHelp">Adicione o sorteador à sua tela inicial.</p><button class="secondary"
+                id="installButton" type="button" hidden>Instalar aplicativo</button>
+        </section>
+        <div class="layout">
+            <section class="panel" aria-labelledby="players-title">
+                <div class="heading">
+                    <div>
+                        <h2 id="players-title">Jogadores</h2>
+                    </div><span class="count" id="playerCount">0 selecionados</span>
+                </div>
+                <form class="add" id="addForm"><input id="playerName" type="text" maxlength="80"
+                        placeholder="Nome do jogador" aria-label="Nome do jogador" autocomplete="off" required><button
+                        type="submit">Adicionar</button></form>
+                <p class="sub">Marque quem vai jogar nesta partida.</p>
+                <div class="toolbar" id="selectTools" hidden><button class="secondary" type="button"
+                        id="selectAll">Marcar todos</button><button class="secondary" type="button"
+                        id="selectNone">Desmarcar todos</button></div>
+                <div id="empty" class="empty"><strong>Nenhum jogador cadastrado</strong><span>Adicione os nomes para
+                        começar.</span></div>
+                <ul id="players" class="players"></ul>
+                <p class="status" id="playerStatus" role="status"></p>
+            </section>
+            <section class="panel config-panel" aria-labelledby="config-title">
+                <div class="heading">
+                    <div>
+                        <h2 id="config-title">Formação</h2>
+                    </div>
+                </div>
+                <div class="config">
+                    <div class="field"><label for="teamCount">Quantidade de times</label>
+                        <div class="stepper"><button type="button" data-target="teamCount" data-delta="-1"
+                                aria-label="Diminuir quantidade de times">−</button><input id="teamCount" type="number"
+                                inputmode="numeric" min="1" max="100" step="1" value="2"><button type="button"
+                                data-target="teamCount" data-delta="1"
+                                aria-label="Aumentar quantidade de times">+</button></div>
+                    </div>
+                    <div class="field"><label for="teamSize">Jogadores por time</label>
+                        <div class="stepper"><button type="button" data-target="teamSize" data-delta="-1"
+                                aria-label="Diminuir jogadores por time">−</button><input id="teamSize" type="number"
+                                inputmode="numeric" min="1" max="100" step="1" value="6"><button type="button"
+                                data-target="teamSize" data-delta="1"
+                                aria-label="Aumentar jogadores por time">+</button></div>
+                    </div>
+                </div>
+                <div class="capacity-box">
+                    <div class="capacity-label"><span>Vagas preenchidas</span><strong id="capacityRatio">0 / 12</strong>
+                    </div><progress id="capacityProgress" value="0" max="12" aria-label="Vagas preenchidas"></progress>
+                    <div class="info" id="capacity" aria-live="polite"></div>
+                </div><button class="primary" id="draw" type="button">Sortear times</button>
+                <p class="sub">Jogadores excedentes ficam na reserva.</p>
+            </section>
+        </div>
+        <section class="panel" id="resultPanel" aria-labelledby="result-title" hidden>
+            <div class="heading">
+                <div>
+                    <h2 id="result-title">Times sorteados</h2>
+                </div><span class="count" id="resultCount"></span>
+            </div>
+            <div id="result" aria-live="polite"></div>
+            <div class="toolbar"><button type="button" class="secondary" id="redraw">Sortear novamente</button><button
+                    type="button" class="secondary" id="share">Compartilhar</button></div>
+            <p class="status" id="shareStatus" role="status"></p><textarea id="manualCopy" hidden readonly
+                aria-label="Resultado para copiar" style="width:100%;min-height:120px;margin-top:8px"></textarea>
+        </section>
+
+        <div class="foot">Desenvolvido por NicksonnDev · SortVoley 1.1.0<br><span id="offlineStatus"
+                role="status"></span></div>
+    </main>
+    <script src="./js/app.js?v=1.1.0" defer></script>
+    <script src="./js/install.js?v=1.1.0" defer></script>
 </body>
+
 </html>
