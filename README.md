@@ -4,8 +4,6 @@ Seus jogadores. Seus times. Seu jogo.
 
 PWA independente para organizar partidas de vôlei: cadastro local, seleção de presentes, sorteio aleatório, reservas e compartilhamento. Sem backend ou dependências.
 
-**Autor:** Nickson · v1.1.0
-
 ## Executar localmente
 
 ```bash
@@ -14,6 +12,20 @@ python -m http.server 8080
 
 Abra http://localhost:8080/. Para instalação e offline em celular, publique em HTTPS.
 
+## Publicar
+
+Crie o repositório público `nickvolley` na sua conta GitHub, vazio. Na pasta deste projeto:
+
+```bash
+git init
+git add .
+git commit -m "feat: release NickVolley v1.0.0"
+git branch -M main
+git remote add origin https://github.com/NicksonnDev/nickvolley.git
+git push -u origin main
+```
+
+Em Settings > Pages, escolha Deploy from a branch, main, /(root), Save. O endereço previsto é https://nicksonndev.github.io/nickvolley/ (somente após publicação).
 
 ## Instalação
 
