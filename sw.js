@@ -1,6 +1,6 @@
-const CACHE = 'sortvoley-v1.1.0';
+const CACHE = 'sortvoley-v1.7.0';
 const PREFIX = 'sortvoley-';
-const ASSETS = ['./', './index.html', './css/style.css?v=1.1.0', './js/app.js?v=1.1.0', './js/install.js?v=1.1.0', './js/theme.js?v=1.1.0', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
+const ASSETS = ['./', './index.html', './css/style.css?v=1.7.0', './js/app.js?v=1.7.0', './js/championship.js?v=1.7.0', './js/install.js?v=1.7.0', './js/theme.js?v=1.7.0', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
 });

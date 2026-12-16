@@ -26,7 +26,7 @@ button.addEventListener('click', async () => {
 });
 window.addEventListener('appinstalled', () => { panel.hidden = true; installPrompt = null; });
 if ('serviceWorker' in navigator && window.isSecureContext) {
-  const markReady = () => { if (navigator.serviceWorker.controller) status.textContent = 'Disponível offline.'; };
+  const markReady = () => { if (navigator.serviceWorker.controller) status.textContent = 'Modo offline disponível'; };
   navigator.serviceWorker.addEventListener('controllerchange', markReady);
-  navigator.serviceWorker.register('./sw.js').then(() => navigator.serviceWorker.ready).then(markReady).catch(() => { status.textContent = 'Modo offline indisponível.'; });
+  navigator.serviceWorker.register('./sw.js').then(() => navigator.serviceWorker.ready).then(markReady).catch(() => { status.textContent = 'Modo offline indisponível'; });
 } else { status.textContent = 'Para instalar e usar offline, acesse por HTTPS.'; }
